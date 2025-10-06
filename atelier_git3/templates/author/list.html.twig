@@ -1,0 +1,135 @@
+{# templates/author/list.html.twig #}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des Auteurs</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        .stats {
+            background: #3498db;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .stats p {
+            margin: 5px 0;
+            font-size: 16px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th {
+            background-color: #34495e;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        .btn {
+            background-color: #3498db;
+            color: white;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        .no-data {
+            text-align: center;
+            padding: 50px;
+            color: #e74c3c;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Liste des Auteurs</h1>
+
+    {# Condition : vérifier si le tableau existe et n'est pas vide #}
+    {% if authors is defined and authors is not empty %}
+
+        {# Statistiques #}
+        <div class="stats">
+            <p><strong>Nombre d'auteurs :</strong> {{ authors|length }}</p>
+
+            {# Calculer le nombre total de livres #}
+            {% set totalBooks = 0 %}
+            {% for author in authors %}
+                {% set totalBooks = totalBooks + author.nb_books %}
+            {% endfor %}
+            <p><strong>Nombre total de livres :</strong> {{ totalBooks }}</p>
+        </div>
+
+        {# Tableau des auteurs #}
+        <table>
+            <thead>
+            <tr>
+                <th>Photo</th>
+                <th>Nom</th>
+                <th>Email</th>
+                <th>Nombre de livres</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for author in authors %}
+                <tr>
+                    <td>
+                        <img src="{{ asset(author.picture) }}" alt="{{ author.username }}">
+                    </td>
+                    <td>{{ author.username|upper }}</td>
+                    <td>{{ author.email }}</td>
+                    <td>{{ author.nb_books }}</td>
+                    <td>
+                        <a href="{{ path('app_author_details', {'id': author.id}) }}" class="btn">
+                            Détails
+                        </a>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+
+    {% else %}
+        <div class="no-data">
+            <p> Aucun auteur trouvé ou le tableau n'est pas défini.</p>
+        </div>
+    {% endif %}
+</div>
+</body>
+</html>
