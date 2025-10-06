@@ -1,0 +1,41 @@
+atelier4-biblio/
+├── bin/
+│   └── console
+├── config/
+│   ├── packages/
+│   ├── routes/
+│   └── services.yaml
+├── migrations/
+│   ├── Version20251006XXXXXX.php (Author)
+│   └── Version20251006YYYYYY.php (Book)
+├── public/
+│   └── index.php
+├── src/
+│   ├── Controller/
+│   │   ├── AuthorController.php
+│   │   └── BookController.php
+│   ├── Entity/
+│   │   ├── Author.php
+│   │   └── Book.php
+│   ├── Form/
+│   │   ├── AuthorType.php
+│   │   └── BookType.php
+│   └── Repository/
+│       ├── AuthorRepository.php
+│       └── BookRepository.php
+├── templates/
+│   ├── author/
+│   │   ├── list.html.twig
+│   │   ├── add.html.twig
+│   │   ├── edit.html.twig
+│   │   └── show.html.twig
+│   └── book/
+│       ├── list.html.twig
+│       ├── add.html.twig
+│       ├── edit.html.twig
+│       └── show.html.twig
+├── var/
+├── vendor/
+├── .env
+├── composer.json
+└── composer.lock

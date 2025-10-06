@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des Livres</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+        }
+        .stat-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            flex: 1;
+            margin: 0 10px;
+        }
+        .stat-box h3 {
+            margin: 0 0 10px 0;
+            font-size: 2em;
+        }
+        .stat-box p {
+            margin: 0;
+            font-size: 1.1em;
+        }
+        .flash-messages {
+            margin-bottom: 20px;
+        }
+        .alert {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .add-btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #27ae60;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        .add-btn:hover {
+            background: #229954;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        th {
+            padding: 15px;
+            text-align: left;
+        }
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+        .action-btn {
+            padding: 6px 12px;
+            margin: 0 5px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .show-btn {
+            background: #27ae60;
+            color: white;
+        }
+        .edit-btn {
+            background: #3498db;
+            color: white;
+        }
+        .delete-btn {
+            background: #e74c3c;
+            color: white;
+        }
+        .no-data {
+            text-align: center;
+            padding: 50px;
+            color: #7f8c8d;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📚 Liste des Livres</h1>
+
+    {% for message in app.flashes('success') %}
+        <div class="flash-messages">
+            <div class="alert alert-success">
+                ✅ {{ message }}
+            </div>
+        </div>
+    {% endfor %}
+
+    <div class="stats">
+        <div class="stat-box">
+            <h3>{{ publishedCount }}</h3>
+            <p>Livres Publiés</p>
+        </div>
+        <div class="stat-box">
+            <h3>{{ unpublishedCount }}</h3>
+            <p>Livres Non Publiés</p>
+        </div>
+    </div>
+
+    <a href="{{ path('app_book_add') }}" class="add-btn">➕ Ajouter un Livre</a>
+    <a href="{{ path('app_author_list') }}" class="add-btn" style="background: #3498db;">👥 Gérer les Auteurs</a>
+
+    {% if books is empty %}
+        <div class="no-data">
+            ❌ Aucun livre publié trouvé. Cliquez sur "Ajouter un Livre" pour commencer.
+        </div>
+    {% else %}
+        <table>
+            <thead>
+            <tr>
+                <th>Réf</th>
+                <th>Titre</th>
+                <th>Catégorie</th>
+                <th>Date Publication</th>
+                <th>Auteur</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for book in books %}
+                <tr>
+                    <td>{{ book.ref }}</td>
+                    <td>{{ book.title }}</td>
+                    <td>{{ book.category }}</td>
+                    <td>{{ book.publicationDate|date('d/m/Y') }}</td>
+                    <td>{{ book.author.username }}</td>
+                    <td>
+                        <a href="{{ path('app_book_show', {'ref': book.ref}) }}" class="action-btn show-btn">
+                            👁️ Voir
+                        </a>
+                        <a href="{{ path('app_book_edit', {'ref': book.ref}) }}" class="action-btn edit-btn">
+                            ✏️ Modifier
+                        </a>
+                        <a href="{{ path('app_book_delete', {'ref': book.ref}) }}"
+                           class="action-btn delete-btn"
+                           onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce livre ?')">
+                            🗑️ Supprimer
+                        </a>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+</div>
+</body>
+</html>
